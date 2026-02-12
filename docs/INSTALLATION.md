@@ -36,9 +36,10 @@ npm install -g n8n-mcp
 
 **Note**: `N8N_API_URL` and `N8N_API_KEY` are optional but enable workflow creation/management tools.
 
-### 2. Claude Access
+### 2. AI Assistant Access
 
 You need one of:
+- **Cursor** (IDE with built-in MCP support)
 - **Claude Code** (desktop application)
 - **Claude.ai** (web interface)
 - **Claude API** (via SDK)
@@ -47,7 +48,41 @@ You need one of:
 
 ## Installation Methods
 
-### Method 1: Claude Code (Recommended)
+### Method 1: Cursor
+
+**Option A: Project skills** (skills activate when working in this repo)
+
+```bash
+git clone https://github.com/czlonkowski/n8n-skills.git
+cd n8n-skills
+# Open in Cursor - .cursor/skills/ contains symlinks to all 7 skills
+```
+
+Skills in `.cursor/skills/` are automatically available when the project is open.
+
+**Option B: Personal skills** (skills available across all projects)
+
+```bash
+# Clone or download the repository
+git clone https://github.com/czlonkowski/n8n-skills.git
+cd n8n-skills
+
+# Copy skills to Cursor's personal skills directory
+mkdir -p ~/.cursor/skills
+cp -r skills/* ~/.cursor/skills/
+
+# Restart Cursor to load skills
+```
+
+**Configure MCP for Cursor**:
+
+1. Open Cursor Settings → MCP (or Features → MCP)
+2. Add n8n-mcp server to your MCP configuration
+3. Cursor reads from `~/.cursor/mcp.json` or project `.mcp.json`
+
+---
+
+### Method 2: Claude Code (Recommended for Claude users)
 
 **Step 1**: Clone the repository
 ```bash
@@ -81,7 +116,7 @@ ls ~/.claude/skills/
 
 ---
 
-### Method 2: Claude.ai (Web Interface)
+### Method 3: Claude.ai (Web Interface)
 
 **Step 1**: Download skill folders
 
@@ -116,7 +151,7 @@ You should see all 5 n8n skills listed.
 
 ---
 
-### Method 3: Claude API / SDK
+### Method 4: Claude API / SDK
 
 **Step 1**: Install via package manager
 
@@ -208,6 +243,8 @@ Expected: All 5 skills should activate and work together.
 
 **Solutions**:
 1. Verify skills are in correct directory:
+   - Cursor (project): `.cursor/skills/` in repo (symlinks to `skills/`)
+   - Cursor (personal): `~/.cursor/skills/`
    - Claude Code: `~/.claude/skills/`
    - Check each skill has `SKILL.md` with frontmatter
 
@@ -258,6 +295,11 @@ chmod -R 755 ~/.claude/skills
 
 ### Remove All Skills
 
+**Cursor** (personal skills):
+```bash
+rm -rf ~/.cursor/skills/n8n-*
+```
+
 **Claude Code**:
 ```bash
 rm -rf ~/.claude/skills/n8n-*
@@ -269,9 +311,9 @@ rm -rf ~/.claude/skills/n8n-*
 
 ### Remove Specific Skill
 
-```bash
-rm -rf ~/.claude/skills/n8n-expression-syntax
-```
+**Cursor**: `rm -rf ~/.cursor/skills/n8n-expression-syntax`
+
+**Claude Code**: `rm -rf ~/.claude/skills/n8n-expression-syntax`
 
 ---
 
@@ -282,12 +324,18 @@ rm -rf ~/.claude/skills/n8n-expression-syntax
 ```bash
 cd n8n-skills
 git pull origin main
-cp -r skills/* ~/.claude/skills/
+# Cursor (project skills): no action - symlinks auto-update
+# Cursor (personal): cp -r skills/* ~/.cursor/skills/
+# Claude Code: cp -r skills/* ~/.claude/skills/
 ```
 
 ### Update Single Skill
 
 ```bash
+# Cursor (personal)
+cp -r skills/n8n-expression-syntax ~/.cursor/skills/
+
+# Claude Code
 cp -r skills/n8n-expression-syntax ~/.claude/skills/
 ```
 
@@ -311,8 +359,14 @@ cp -r skills/* $CLAUDE_SKILLS_DIR/
 
 Install only specific skills:
 
+**Cursor**:
 ```bash
-# Only expression syntax and MCP tools expert
+cp -r skills/n8n-expression-syntax ~/.cursor/skills/
+cp -r skills/n8n-mcp-tools-expert ~/.cursor/skills/
+```
+
+**Claude Code**:
+```bash
 cp -r skills/n8n-expression-syntax ~/.claude/skills/
 cp -r skills/n8n-mcp-tools-expert ~/.claude/skills/
 ```

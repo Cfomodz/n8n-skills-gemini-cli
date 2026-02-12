@@ -1,6 +1,6 @@
 # n8n-skills
 
-**Expert Claude Code skills for building flawless n8n workflows using the n8n-mcp MCP server**
+**Expert Cursor & Claude Code skills for building flawless n8n workflows using the n8n-mcp MCP server**
 
 [![GitHub stars](https://img.shields.io/github/stars/czlonkowski/n8n-skills?style=social)](https://github.com/czlonkowski/n8n-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -14,7 +14,7 @@
 
 ## 🎯 What is this?
 
-This repository contains **7 complementary Claude Code skills** that teach AI assistants how to build production-ready n8n workflows using the [n8n-mcp](https://github.com/czlonkowski/n8n-mcp) MCP server.
+This repository contains **7 complementary skills** for Cursor and Claude Code that teach AI assistants how to build production-ready n8n workflows using the [n8n-mcp](https://github.com/czlonkowski/n8n-mcp) MCP server.
 
 ### Why These Skills Exist
 
@@ -128,8 +128,26 @@ Write Python code in n8n Code nodes with proper limitations awareness.
 ### Prerequisites
 
 1. **n8n-mcp MCP server** installed and configured ([Installation Guide](https://github.com/czlonkowski/n8n-mcp))
-2. **Claude Code**, Claude.ai, or Claude API access
-3. `.mcp.json` configured with n8n-mcp server
+2. **Cursor**, Claude Code, Claude.ai, or Claude API access
+3. `.mcp.json` configured with n8n-mcp server (in Cursor: MCP settings; in Claude Code: project root)
+
+### Cursor
+
+**Project skills** (recommended when working in this repo):
+```bash
+# Clone the repository - skills are already in .cursor/skills/ (symlinked)
+git clone https://github.com/czlonkowski/n8n-skills.git
+cd n8n-skills
+# Open in Cursor - project skills activate automatically
+```
+
+**Personal skills** (available across all projects):
+```bash
+# Copy skills to your Cursor skills directory
+mkdir -p ~/.cursor/skills
+cp -r skills/* ~/.cursor/skills/
+# Restart Cursor
+```
 
 ### Claude Code
 
@@ -276,7 +294,7 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 📊 What's Included
 
-- **7** complementary skills that work together
+- **7** complementary skills (Cursor & Claude Code) that work together
 - **525+** n8n nodes supported
 - **2,653+** workflow templates for examples
 - **10** production-tested Code node patterns
